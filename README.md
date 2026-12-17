@@ -1,9 +1,9 @@
 # Flipbook Portfolio
 
-Ten of Bryan Sacueza's projects bound into one 3D book, built with three.js and
+Eleven of Bryan Sacueza's projects bound into one 3D book, built with three.js and
 Vite. The book sits on a desk in a dark room: open a page and that project runs
 inside the overlay, pull the cover or a page corner, or use the arrow keys to
-turn one. Contents is an index of the same ten projects for anyone who would
+turn one. Contents is an index of the same eleven projects for anyone who would
 rather pick a name than hit a moving page.
 
 Every cover, board design and endpaper is drawn on a canvas at load time, so the
@@ -74,11 +74,11 @@ and the render hooks are exposed, then post captures to that loopback sink.
 | `src/chrome.js` | The chrome rules: light pill labels, spread counter, status line, Contents to spread |
 | `test/faces.test.mjs` | Headless click test: the real book, every spread, no browser |
 | `test/chrome.test.mjs` | Headless chrome test: the pill, the stepper and where a Contents entry lands |
-| `src/pages.js` | Cover artwork for the ten pages, the two boards, the endpapers, and the in-book card |
+| `src/pages.js` | Cover artwork for the eleven pages, the two boards, the endpapers, and the in-book card |
 | `src/main.js` | Scene, camera, room and props, lamp state, contents, pointer and keyboard input, the project overlay |
 | `src/audio.js` | Page turn sound, synthesised in the browser, no audio files |
 | `src/env.js` | Lighting, room and desk textures, paper stock and fibre textures |
-| `covers.html` | Cover proof sheet for reviewing all fourteen designs at full size |
+| `covers.html` | Cover proof sheet for reviewing all fifteen designs at full size |
 | `tools/shot-server.mjs` | Loopback sink that screenshot passes post their captures to |
 
 Most pages run the deployed site inside the sheet. PixelPodWeb embeds its live

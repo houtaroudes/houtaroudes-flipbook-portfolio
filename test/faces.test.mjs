@@ -4,11 +4,11 @@ import * as THREE from "three";
 import { Book } from "../src/book.js";
 import { pickMeshes, isSheet, pageIndexOf, coverTarget } from "../src/faces.js";
 
-// Ten projects, five sheets, seven item slots: the front board, five sheets and
-// the back board. The back board is item NI - 1, not NI, and that difference is
-// what broke it once already.
-const PAGES = 10;
-const SHEETS = PAGES / 2;
+// Eleven projects, six sheets, eight item slots: the front board, six sheets and
+// the back board. The back of the last sheet is blank. The back board is item
+// NI - 1, not NI, and that difference is what broke it once already.
+const PAGES = 11;
+const SHEETS = Math.ceil(PAGES / 2);
 
 // Book only ever wants textures, so a one-pixel data texture stands in for each
 // print. Identity matters more than pixels here: a hit is checked against the
@@ -97,14 +97,22 @@ test("every spread is clickable on both pages, and each hit names the page it pr
       if (!isSheet(hit.k, NI)) continue;
       const index = pageIndexOf(hit.k, hit.side);
       assert.ok(
-        index >= 0 && index < PAGES,
+        index >= 0 && index <= PAGES,
         `spread ${target}: sheet ${hit.k} side ${hit.side} resolved to page ${index}`,
       );
-      assert.equal(
-        hit.mesh.material.map,
-        pageTex[index],
-        `spread ${target}: the page under the pointer should be page ${index}`,
-      );
+      if (index === PAGES) {
+        assert.equal(
+          hit.mesh.material.map,
+          null,
+          `spread ${target}: the blank back of the last sheet should carry no page`,
+        );
+      } else {
+        assert.equal(
+          hit.mesh.material.map,
+          pageTex[index],
+          `spread ${target}: the page under the pointer should be page ${index}`,
+        );
+      }
     }
   }
 });
@@ -154,7 +162,7 @@ test("the back board reads as a cover, never as a page", () => {
   for (let k = 1; k <= book.N; k++) {
     for (const side of [1, -1]) {
       const index = pageIndexOf(k, side);
-      assert.ok(index >= 0 && index < PAGES, `sheet ${k} side ${side} is page ${index}`);
+      assert.ok(index >= 0 && index <= PAGES, `sheet ${k} side ${side} is page ${index}`);
     }
   }
 

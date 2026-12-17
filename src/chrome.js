@@ -3,7 +3,7 @@
 // main.js, so they can be exercised without WebGL, a canvas or a camera.
 // main.js paints; this file decides what the paint says.
 
-// A page index (0..9) to the spread that shows it. Page p is the right hand
+// A page index (0..10) to the spread that shows it. Page p is the right hand
 // page of spread p/2 + 1 when p is even, and the left hand page of the spread
 // after it when p is odd.
 export function spreadForPage(index, NI) {
@@ -26,8 +26,8 @@ export function spreadCountText(target, NI) {
 }
 
 // The same state for a screen reader. The total is the number of spreads, not
-// the number of sheets: five sheets open six spreads, and saying "of 5" left
-// the last one describing itself as six of five.
+// the number of sheets: six sheets open seven spreads, and saying "of 6" left
+// the last one describing itself as seven of six.
 export function pageStatusText(target, NI, label) {
   if (target === 0) return "Closed";
   if (target >= NI) return "Back cover";

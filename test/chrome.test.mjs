@@ -35,8 +35,8 @@ function element() {
   };
 }
 
-const NI = 7; // five sheets and two boards
-const TITLES = Array.from({ length: 10 }, (_, i) => `Project ${i}`);
+const NI = 8; // six sheets and two boards
+const TITLES = Array.from({ length: 11 }, (_, i) => `Project ${i}`);
 
 test("the reading light pill, its tooltip and the room are one state", () => {
   for (const on of [true, false]) {
@@ -76,8 +76,8 @@ test("the counter, the status line and the body class follow the spread", () => 
   assert.equal(body.classList.contains("book-open"), false);
 
   paintStepper(count, status, body, 3, NI, spreadLabel(TITLES[pageAt(3, "left")], TITLES[pageAt(3, "right")]));
-  assert.equal(count.textContent, "03 / 06");
-  assert.equal(status.textContent, "Spread 3 of 6: Project 3 and Project 4");
+  assert.equal(count.textContent, "03 / 07");
+  assert.equal(status.textContent, "Spread 3 of 7: Project 3 and Project 4");
   assert.equal(body.classList.contains("book-open"), true);
 
   paintStepper(count, status, body, NI, NI, "Back endpaper");
@@ -89,7 +89,7 @@ test("the counter, the status line and the body class follow the spread", () => 
   // themselves by the sheet count.
   for (let target = 1; target < NI; target++) {
     paintStepper(count, status, body, target, NI, "x");
-    assert.equal(count.textContent, `${String(target).padStart(2, "0")} / 06`);
+    assert.equal(count.textContent, `${String(target).padStart(2, "0")} / 07`);
     assert.equal(body.classList.contains("book-open"), true);
     assert.ok(status.textContent.includes(`of ${NI - 1}`), `spread ${target} says ${status.textContent}`);
   }
@@ -118,14 +118,14 @@ test("a Contents entry lands on the spread that shows that project", () => {
     seen.set(spread, (seen.get(spread) || 0) + 1);
   }
 
-  // Ten pages over six spreads: the two end spreads carry one project each,
-  // and every spread in between carries two.
+  // Eleven pages fill six of the seven spreads: the front end spread carries
+  // one project, the last spread carries none, and the five spreads between
+  // them carry two.
   assert.deepEqual([...seen.keys()].sort((a, b) => a - b), [1, 2, 3, 4, 5, 6]);
   assert.equal(seen.get(1), 1);
-  assert.equal(seen.get(6), 1);
-  for (const spread of [2, 3, 4, 5]) assert.equal(seen.get(spread), 2);
+  for (const spread of [2, 3, 4, 5, 6]) assert.equal(seen.get(spread), 2);
 
   // The endpapers are named, not numbered, and no spread is ever empty.
   assert.equal(spreadLabel(undefined, TITLES[0]), "Front endpaper and Project 0");
-  assert.equal(spreadLabel(TITLES[9], undefined), "Project 9 and Back endpaper");
+  assert.equal(spreadLabel(TITLES[10], undefined), "Project 10 and Back endpaper");
 });
